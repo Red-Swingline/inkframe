@@ -24,7 +24,9 @@ every address, and fits the Pico 2's 26 free GPIO with no shift registers.
 - The 52 contact pads are split into odd and even groups. The pad-to-signal map is in the ytec downloads. Copy the pad
   numbers you use into the wiring table below.
 
-## Parts (~$60 without a scope)
+## Parts
+
+Full shopping list with part numbers and prices: [`m0-bom.md`](m0-bom.md). Summary:
 
 | Qty | Part | Notes |
 |---|---|---|
@@ -36,7 +38,7 @@ every address, and fits the Pico 2's 26 free GPIO with no shift registers.
 | 2 | 470 µF 25 V electrolytic | One on each supply rail |
 | 4 | 33 Ω 1/2 W resistor | Dummy heaters for the scope test |
 | 1 | 12 V 2 A supply | Address rail |
-| 1 | Adjustable buck module (input 12 V, output 5–12 V) | Primitive rail (VHD), so you can tune 9–12 V |
+| 1 | Adjustable bench power supply, 0–30 V, current-limited | Primitive rail (VHD), tunable 9–12 V. Set the current limit to ~2 A |
 | 1 | Black HP45 cartridge (51645A or compatible) | A cheap compatible one is fine, and also tests no-DRM |
 | 1 | HP45 contacts | See "Connecting the cartridge" |
 | — | 2–3 breadboards or a perfboard, jumpers | |
@@ -50,7 +52,7 @@ board will use proper high-side MOSFET switches.
 ## Circuit
 
 ```
-                    VDD = 12 V (address drivers) / VHD 9-12 V (primitive drivers)
+                    VDD = 12 V adapter (address drivers) / VHD 9-12 V bench supply (primitive drivers)
                           |
 Pico GPn ──────┬──── IN [TC4427] OUT ───────────── HP45 pad (address or primitive)
                |
@@ -59,7 +61,7 @@ Pico GPn ──────┬──── IN [TC4427] OUT ───────
               GND ─────────────────────────────── HP45 ground pads, Pico GND, supply GND (common)
 ```
 
-- **Primitive drivers (2× TC4427):** VDD = VHD from the buck module. Inputs GP0..GP3 → outputs P-a..P-d.
+- **Primitive drivers (2× TC4427):** VDD = VHD from the bench supply. Inputs GP0..GP3 → outputs P-a..P-d.
 - **Address drivers (11× TC4427):** VDD = 12 V. Inputs GP4..GP22, GP26..GP28 → outputs A1..A22.
 - Every driver input has its own 10 kΩ pull-down to GND.
 - Each TC4427 gets 1 µF + 100 nF from VDD to GND at the chip. Use short, thick ground wires from the primitive

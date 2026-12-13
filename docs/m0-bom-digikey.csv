@@ -1,0 +1,5 @@
+Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
+15,TC4427CPA,Microchip Technology,"Dual non-inverting MOSFET driver, DIP-8",U1-U13 drivers + 2 spares
+30,CFR-25JB-52-10K,Yageo,"Resistor 10k 1/4W 5% carbon film, through-hole",Input pull-downs
+5,CFR-50JB-52-33R,Yageo,"Resistor 33R 1/2W 5% carbon film, through-hole",Dummy heater loads
+15,C320C104K5R5TA,KEMET,"Capacitor ceramic 0.1uF 50V X7R radial",Driver decoupling
