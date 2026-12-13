@@ -1,5 +1,10 @@
 # M0 bench: fire one HP45 from a Pico 2
 
+> **Update:** we're building M0 on our own PCBs instead of a breadboard: see
+> [`electronics/m0`](../electronics/m0/README.md) and the [shopping list](m0-bom.md). The firing sequence, safety
+> rules and bring-up procedure below still apply. The breadboard circuit and pin map are kept for reference and
+> will be replaced once the driver board firmware is updated.
+
 Goal: prove that our own driver circuit and firmware can fire an HP45, and **measure** the pulse width and voltages
 that work. The numbers in the docs are still hobbyist figures. M0 replaces them with ours, before any PCB is designed
 around them.
