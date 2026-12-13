@@ -9,7 +9,7 @@ Prices are rough US prices from December 2026. Check stock before ordering.
 | Qty | Part | ~Each | Notes |
 |---|---|---|---|
 | 3 | **HP 45 (51645A) black, remanufactured or compatible** | $20–25 | One to measure (scan its pads), one to fire, one spare. Genuine (~$75–90) isn't needed |
-| 1 | *Optional reference:* HP45 / TIJ 2.5 52-pin spring-pin cartridge socket (AliExpress / Alibaba, TIJ coder spare part) | ~$6.50 | Not required. Useful for comparing pad positions and as a fallback contact. Buy the socket only, not a "driver board" |
+| 1 | *Reference:* HP45 cartridge holder + 52-pin contact block for TIJ handheld coders, e.g. EastSupplier "The Ink Conductor" (~$24; the listed variant is **"12.7mm no pogo pin"**, so pick a variant with pins, or buy pins separately) | ~$25 | Not part of our design. We measure its pin block and bracket to check our pad layout and pocket datums. Also a fallback contact if our first contact board is off |
 | 2 | **Raspberry Pi Pico 2 H** (SC1632, headers fitted) | $7 | Plugs into the driver board. One spare. SparkFun / Adafruit / Micro Center |
 | 1 | Raspberry Pi Debug Probe | $12 | Firmware flashing and live logs |
 | 1 | Micro-USB data cable | $5 | The Pico 2 is micro-USB |
