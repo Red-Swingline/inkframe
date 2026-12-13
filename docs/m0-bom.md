@@ -26,12 +26,13 @@ through-hole, and Aluminum Electrolytic by 470 µF / ≥25 V / radial, then sort
 | 1 | Raspberry Pi Debug Probe | $12 | Optional but makes firmware work much easier (`cargo run`, live logs) |
 | 1 | Micro-USB data cable | $5 | The Pico 2 is micro-USB, not USB-C. Must be a data cable, not charge-only |
 
-## 3. Print heads and contacts, about $75
+## 3. Print heads and contacts, about $85
 
 | Qty | Part | ~Each | Notes |
 |---|---|---|---|
 | 2 | **HP 45 (51645A) black, remanufactured or compatible** | $20–25 | One to test, one spare in case we burn one during tuning. Genuine is ~$75–90 and not needed |
-| 1 | **Donor printer** that takes the HP 45, sold "for parts / not working" (eBay, Facebook Marketplace, thrift store) | $20–40 | Source of the cartridge contacts (carriage + flex). DeskJet 8xx / 9xx / 1120 / 1220 series listings mention HP 45. **Check the label inside the lid says "45"** before buying |
+| 3–5 | **HP45 / TIJ 2.5 52-pin spring-pin cartridge socket** (spare part for handheld TIJ coders such as JS12 / 2580; Alibaba, AliExpress) | ~$6.50 | Off-the-shelf cartridge contacts. Buy the **socket/holder only, not a driver board**, with the 52 contacts on pins or a header you can wire to. Ask the seller for a photo of the back and a pinout. Extras are spares and go toward the 4-head carriage |
+| 0–1 | *Fallback:* donor printer that takes the HP 45, "for parts" (eBay, thrift store) | $20–40 | Only if the sockets are slow or unsuitable. DeskJet 8xx / 9xx / 1120 / 1220 listings mention HP 45. Check the label inside the lid says "45" |
 
 ## 4. Prototyping and power, about $110
 
@@ -39,7 +40,7 @@ through-hole, and Aluminum Electrolytic by 470 µF / ≥25 V / radial, then sort
 |---|---|---|---|
 | 1 | Full-size solderless breadboards, 3–4 pack (830 points) | $15 | 13 driver chips + Pico need ~3 boards |
 | 1 | Jumper wire kit (M-M, M-F) + pre-cut solid hookup wire kit, 22 AWG | $20 | |
-| 1 | 22 AWG stranded wire, a few colors | $10 | Flexible leads to the donor carriage's flex |
+| 1 | 22 AWG stranded wire, a few colors | $10 | Flexible leads from the socket to the breadboard |
 | 1 | 12 V 2 A DC power adapter + barrel-jack-to-screw-terminal adapter | $12 | Address rail (fixed 12 V) |
 | 1 | **Adjustable bench power supply, 0–30 V 0–5 A** (any brand) | $55–70 | Primitive rail VHD (9–12 V). **Current limit** = safety net if something sticks on |
 
@@ -48,8 +49,9 @@ through-hole, and Aluminum Electrolytic by 470 µF / ≥25 V / radial, then sort
 | Qty | Part | ~Each | Notes |
 |---|---|---|---|
 | 1 | **Oscilloscope**, 2-channel, ≥50 MHz, e.g. Rigol **DHO802** (or DS1054Z) | $230–330 | Needed for the dummy-load test (step 2 of the bring-up). Comes with probes. It's also the tool you'll use for every board after this |
-| 1 | Digital multimeter (auto-ranging) | $25 | Continuity checks on the flex wiring, supply voltages |
-| 1 | Temperature-controlled soldering iron kit + 63/37 or lead-free solder | $30 | Only soldering needed: wires onto the donor flex |
+| 1 | Digital multimeter (auto-ranging) | $25 | Continuity checks: map each socket pin to its cartridge pad; supply voltages |
+| 1 | Digital calipers, 150 mm | $20 | Measure the socket and cartridge for the carriage pocket CAD |
+| 1 | Temperature-controlled soldering iron kit + 63/37 or lead-free solder | $30 | Wires onto the socket pins |
 | 1 | Flush cutters + wire strippers | $15 | Often included in the iron kit |
 
 Software is free: Rust (already installed), `picotool` (`sudo apt install picotool`, or build from Raspberry Pi's
@@ -59,8 +61,8 @@ GitHub), `picocom` (`sudo apt install picocom`), and `probe-rs` if you get the D
 
 | Group | ~Cost |
 |---|---|
-| Parts, MCU, heads, donor printer, prototyping and power | ~$255 |
-| Tools without the scope | ~$70 |
+| Parts, MCU, heads, sockets, prototyping and power | ~$245 |
+| Tools without the scope | ~$90 |
 | Oscilloscope | ~$230–330 |
 | **Everything** | **~$560–660** |
 

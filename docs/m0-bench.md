@@ -85,11 +85,12 @@ Pick 2 odd and 2 even primitives so both columns get tested.
 
 ## Connecting the cartridge
 
-This is the fiddliest part of M0. Options, easiest first:
-1. **Salvage a carriage** from a dead HP printer that takes the HP45 (51645A). Many late-90s/early-2000s DeskJet
-   models did. Check the cartridge number before buying. Use its flex contacts and solder wires to the flex.
-2. **Printed holder + pogo pins** on perfboard, matched to the pad drawing. This is our own design and the
-   starting point for the carriage board contacts. Its geometry goes in `mechanical/`.
+Use an off-the-shelf **HP45 / TIJ 2.5 52-pin spring-pin socket**, sold as a spare part for handheld TIJ coders (see
+[`m0-bom.md`](m0-bom.md)). Map each socket pin to its cartridge pad with a multimeter on continuity (pad map from the
+ytec downloads), fill in the wiring table, and solder leads to the pins you use. The same socket is the planned
+contact part for the carriage: measure it and put its outline in `mechanical/params.py`.
+
+Fallback: the carriage and contact flex from a dead HP printer that takes the HP 45.
 
 ## Firmware
 
