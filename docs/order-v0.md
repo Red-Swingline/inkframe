@@ -17,13 +17,13 @@ work.
 | 1 | 2020 | 417 mm | Cutter cross member (between side plates) | Tapped M5 both ends, ±0.2 mm cut (Misumi SC) |
 | 1 | 2040 | 417 mm | X gantry beam (between side plates) | Both centre holes tapped M5, both ends, ±0.2 mm cut (Misumi SC) |
 
-About 6.3 m of 2020 plus 0.42 m of 2040. Misumi, cut and tapped with ±0.2 mm on the two 417 mm pieces: about $190 before shipping (quoted 2026-12-13). Cut-to-length sellers on AliExpress/Amazon: roughly $60–100, with looser cuts.
+About 6.3 m of 2020 plus 0.42 m of 2040. Misumi, cut and tapped with ±0.2 mm on the two 417 mm pieces: about $201 before shipping (cart checked 2026-12-13). Cut-to-length sellers on AliExpress/Amazon: roughly $60–100, with looser cuts.
 
 ### Frame hardware
 | Qty | Part | ~Cost |
 |---|---|---|
-| 24 | 2020 inside corner brackets (L, with screws) | $15 |
-| 100 | M5 T-nuts for 2020 (drop-in or roll-in) | $10 |
+| 24 | 2020 inside corner brackets (L, slot 6, with M5 screws + T-nuts) | $15 |
+| 100 | M5 T-nuts for 2020, **slot 6** (drop-in or roll-in), to fit Misumi 5-series | $10 |
 | 100 | M5 × 8 button-head screws | $8 |
 | 20 | M5 × 12 button-head screws (end taps through the side plates) | $4 |
 | 1 | Set of M5/M4/M3 hex keys (ball end) | $10 |
