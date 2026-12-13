@@ -1,9 +1,12 @@
 # Roadmap
 
 ## M0: one nozzle column fires (bench)
-- [ ] Read the reference HP45 driver design; confirm pulse width/voltage/topology and its license
-- [ ] Breadboard/perfboard driver for 1 HP45 on a Pico 2
-- [ ] PIO firing program in `firmware/carriage`; fire a test pattern onto paper by hand-dragging the cartridge
+Plan and parts: [`m0-bench.md`](m0-bench.md). Firmware: `firmware/bench-m0`.
+- [x] Read the reference HP45 material; check its license (GPL-3.0 controller: facts only, no copying)
+- [ ] Driver checked on a scope with dummy 33 Ω loads: pulse width, primitive-off-before-address order
+- [ ] Breadboard driver for 1 HP45 (4 primitives × 22 addresses) on a Pico 2
+- [ ] Fire a test pattern onto paper by hand-dragging the cartridge; find the working pulse width
+- [ ] Record the measured pulse/voltage/timing in `docs/architecture.md` and drop the PLACEHOLDER marks
 
 ## M1: one head, one axis
 - [ ] Extrusion X axis + carriage + encoder strip

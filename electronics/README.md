@@ -7,7 +7,7 @@ fab house (JLCPCB/PCBWay/Aisler) can make and assemble the boards, and kit buyer
 
 ### `carriage/`: rides on the carriage
 - RP2350B (QFN-80, 48 GPIO), 8 MB flash, optional PSRAM for swath buffering
-- 4× HP45 driver channels (22 primitive + 14 address lines each; topology TBD from the reference design)
+- 4× HP45 driver channels (14 primitive + 22 address lines each; topology to be proven on the M0 bench, see `docs/m0-bench.md`)
 - Linear encoder input (quadrature, 5 V tolerant)
 - RS485 transceiver + 24 V in on a single locking connector (flex-rated cable to the main board)
 - 24 V → head voltage buck (~12 V, adjustable for tuning), 3.3 V LDO

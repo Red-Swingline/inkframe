@@ -30,7 +30,7 @@ pub trait PrintHead {
     fn fire(&mut self, column: &[u8; COLUMN_BYTES]);
 }
 
-/// HP45 / TIJ 2.5: 22 primitives × 14 addresses.
+/// HP45 / TIJ 2.5: 14 primitives × 22 addresses.
 ///
 /// TODO(bring-up): the PIO program that shifts nozzle data into the driver chain and
 /// generates the address/primitive pulse sequence. Pulse width and voltage must be verified
@@ -41,8 +41,8 @@ pub struct Hp45 {
 }
 
 impl Hp45 {
-    pub const PRIMITIVES: usize = 22;
-    pub const ADDRESSES: usize = 14;
+    pub const PRIMITIVES: usize = 14;
+    pub const ADDRESSES: usize = 22;
     /// Hardware limits for the pulse. PLACEHOLDERS until bring-up: the upper bound protects the
     /// driver transistors, not the cartridge's maker.
     pub const PULSE_NS_MIN: u16 = 800;

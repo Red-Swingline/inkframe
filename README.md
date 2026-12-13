@@ -1,4 +1,4 @@
-# inkframe (working name)
+# inkframe
 
 An open-source, kit-buildable color inkjet printer.
 
@@ -21,6 +21,7 @@ Status: **design / bring-up**. Nothing here has printed yet.
 | `crates/raster` | Image → CMYK → halftone → nozzle swaths (host-side, fully unit-tested) |
 | `host/` | Linux CLI / print server |
 | `firmware/carriage` | RP2350 carriage board firmware (heads + encoder) — built separately |
+| `firmware/bench-m0` | M0 bench firmware: fire one HP45 from a Pico 2 over USB serial ([guide](docs/m0-bench.md)) |
 | `mechanical/` | Parametric CAD (build123d, Python) → STEP/STL |
 | `electronics/` | KiCad projects for the custom boards |
 
@@ -32,6 +33,7 @@ cargo test
 
 # firmware (separate target)
 cd firmware/carriage && cargo build --release
+cd firmware/bench-m0 && cargo build --release
 ```
 
 See `docs/architecture.md` to get started, and `LICENSING.md` for licensing (Apache-2.0 software, CERN-OHL-S-2.0 hardware, CC-BY-SA-4.0 docs).
