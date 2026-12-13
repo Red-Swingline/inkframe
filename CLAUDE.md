@@ -7,5 +7,5 @@
   (collisions) and `export_web.py` (viewer). `HEAD_PITCH_DOTS` must match `PlanConfig::hp45_cmyk()`, and a Rust
   test enforces that.
 - Rust: `cargo test` at the root covers the host and the shared crates. The firmware builds separately:
-  `cd firmware/carriage && cargo build --release` (same for `firmware/bench-m0`).
+  `cd firmware/control && cargo build --release` (same for `firmware/bench-m0`).
 - Values marked `MEASURE` / `PLACEHOLDER` haven't been verified on hardware. Don't treat them as facts.

@@ -20,7 +20,7 @@ Status: **design / bring-up**. Nothing here has printed yet.
 | `crates/protocol` | `no_std` wire protocol shared by host and firmware |
 | `crates/raster` | Image → CMYK → halftone → nozzle swaths (host-side, fully unit-tested) |
 | `host/` | Linux CLI / print server |
-| `firmware/carriage` | RP2350 carriage board firmware (heads + encoder) — built separately |
+| `firmware/control` | RP2350B control board firmware (heads, steppers, encoder) — built separately |
 | `firmware/bench-m0` | M0 bench firmware: fire one HP45 from a Pico 2 over USB serial ([guide](docs/m0-bench.md)) |
 | `mechanical/` | Parametric CAD (build123d, Python) → STEP/STL |
 | `electronics/` | KiCad projects for the custom boards |
@@ -32,7 +32,7 @@ Status: **design / bring-up**. Nothing here has printed yet.
 cargo test
 
 # firmware (separate target)
-cd firmware/carriage && cargo build --release
+cd firmware/control && cargo build --release
 cd firmware/bench-m0 && cargo build --release
 ```
 

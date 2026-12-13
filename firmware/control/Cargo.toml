@@ -1,6 +1,6 @@
 [package]
-name = "inkframe-carriage"
-description = "Carriage board firmware: HP45 head drivers + encoder-triggered firing (RP2350)"
+name = "inkframe-control"
+description = "Control board firmware: 4x HP45 firing, steppers, encoder (RP2350B)"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"

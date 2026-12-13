@@ -1,9 +1,9 @@
 # M0 bench: fire one HP45 from a Pico 2
 
-> **Update:** we're building M0 on our own PCBs instead of a breadboard: see
-> [`electronics/m0`](../electronics/m0/README.md) and the [shopping list](m0-bom.md). The firing sequence, safety
-> rules and bring-up procedure below still apply. The breadboard circuit and pin map are kept for reference and
-> will be replaced once the driver board firmware is updated.
+> **Update:** there's no separate M0 rig any more. Cartridges are brought up on the real control board, which has
+> dummy-load jumpers and scope test points built in ([`electronics/README.md`](../electronics/README.md)). The
+> HP45 facts, safety rules and the bring-up procedure below still apply. The breadboard circuit, parts list and pin
+> map are historical, and `firmware/bench-m0` is a starting point for the control firmware's firing code.
 
 Goal: prove that our own driver circuit and firmware can fire an HP45, and **measure** the pulse width and voltages
 that work. The numbers in the docs are still hobbyist figures. M0 replaces them with ours, before any PCB is designed
@@ -31,7 +31,7 @@ every address, and fits the Pico 2's 26 free GPIO with no shift registers.
 
 ## Parts
 
-Full shopping list with part numbers and prices: [`m0-bom.md`](m0-bom.md). Summary:
+(Historical breadboard parts list.)
 
 | Qty | Part | Notes |
 |---|---|---|
@@ -91,7 +91,7 @@ Pick 2 odd and 2 even primitives so both columns get tested.
 ## Connecting the cartridge
 
 Use an off-the-shelf **HP45 / TIJ 2.5 52-pin spring-pin socket**, sold as a spare part for handheld TIJ coders (see
-[`m0-bom.md`](m0-bom.md)). Map each socket pin to its cartridge pad with a multimeter on continuity (pad map from the
+`order-v0.md`). Map each socket pin to its cartridge pad with a multimeter on continuity (pad map from the
 ytec downloads), fill in the wiring table, and solder leads to the pins you use. The same socket is the planned
 contact part for the carriage: measure it and put its outline in `mechanical/params.py`.
 
@@ -152,7 +152,7 @@ disarms. Bursts stop after 10 s.
 5. **Hand-drag test.** `rate 1000`, `fire 2000` while dragging the cartridge slowly across paper: you should get
    4 bands of 22 dots. Missing lines usually mean a bad contact.
 6. **Record** VHD, pulse width, threshold, and which cartridge (genuine/compatible/brand) in a table below. Then
-   update `docs/architecture.md` and the PLACEHOLDER values in `firmware/carriage/src/head.rs`.
+   update `docs/architecture.md` and the PLACEHOLDER values in `firmware/control/src/head.rs`.
 
 ## Results
 

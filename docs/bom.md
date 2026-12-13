@@ -41,11 +41,12 @@ Lengths come from `mechanical/check.py`.
 ## Electronics (custom, open)
 | Part | Qty | Notes |
 |---|---|---|
-| Main board (RP2350B, 4× TMC2209, USB, RS485, 24 V in) | 1 | KiCad in `electronics/main` |
-| Carriage board (RP2350B, 4× HP45 drivers, encoder, RS485) | 1 | KiCad in `electronics/carriage` |
+| Control board (RP2350B, 4× HP45 drivers, 4× TMC2209, power) | 1 | KiCad in `electronics/control` |
+| Carriage contact PCB (passive: pogo pins, FFC connectors, encoder reader) | 1 | KiCad in `electronics/carriage` |
+| 50-pin 1.0 mm FFC, ~600 mm | 4 | One per cartridge slot |
 | Linear encoder strip 180 lpi + reader (e.g. AEDS-96xx class) | 1 | |
-| 24 V PSU, ~100 W | 1 | |
-| Linux SBC (Pi 4/5 class) | 1 | Or the user's own PC over USB |
+| 24 V PSU, ~150 W | 1 | |
+| Orange Pi Zero 3 (or any Pi-class SBC) | 1 | Network print server (IPP Everywhere) |
 | Optical paper sensors | 2–3 | |
 
 ## Consumables
