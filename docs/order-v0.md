@@ -14,10 +14,10 @@ work.
 | 4 | 2020 | 567 mm | Front/back rails, top and bottom | Tapped M5 both ends |
 | 4 | 2020 | 300 mm | Depth members, top and bottom | Tapped M5 both ends |
 | 4 | 2020 | 190 mm | Corner posts | Tapped M5 both ends |
-| 1 | 2020 | 417 mm | Cutter cross member (between side plates) | Tapped M5 both ends |
-| 1 | 2040 | 417 mm | X gantry beam (between side plates) | Both centre holes tapped M5, both ends |
+| 1 | 2020 | 417 mm | Cutter cross member (between side plates) | Tapped M5 both ends, ±0.2 mm cut (Misumi SC) |
+| 1 | 2040 | 417 mm | X gantry beam (between side plates) | Both centre holes tapped M5, both ends, ±0.2 mm cut (Misumi SC) |
 
-About 6.3 m of 2020 plus 0.42 m of 2040, roughly $50–80 cut and tapped.
+About 6.3 m of 2020 plus 0.42 m of 2040. Misumi, cut and tapped with ±0.2 mm on the two 417 mm pieces: about $190 before shipping (quoted 2026-12-13). Cut-to-length sellers on AliExpress/Amazon: roughly $60–100, with looser cuts.
 
 ### Frame hardware
 | Qty | Part | ~Cost |
