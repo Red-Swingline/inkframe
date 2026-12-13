@@ -1,0 +1,16 @@
+[package]
+name = "inkframe-host"
+description = "inkframe host: rasterize, separate, halftone and plan print jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "inkframe"
+path = "src/main.rs"
+
+[dependencies]
+inkframe-protocol = { path = "../crates/protocol", features = ["std"] }
+inkframe-raster = { path = "../crates/raster" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+anyhow = "1"

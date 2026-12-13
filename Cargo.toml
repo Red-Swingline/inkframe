@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/protocol", "crates/raster", "host"]
+# firmware/* targets thumbv8m and is built from its own directory.
+exclude = ["firmware"]
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+version = "0.1.0"

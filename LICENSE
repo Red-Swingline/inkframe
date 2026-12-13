@@ -1,0 +1,9 @@
+inkframe is open source and open hardware. Different parts of the project use different licenses:
+
+  Software (crates/, host/, firmware/, mechanical/viewer/)  Apache-2.0      LICENSES/Apache-2.0.txt
+  Hardware (mechanical/ CAD sources, electronics/)          CERN-OHL-S-2.0  LICENSES/CERN-OHL-S-2.0.txt
+  Documentation (docs/, *.md, images)                       CC-BY-SA-4.0    LICENSES/CC-BY-SA-4.0.txt
+
+Each source file carries an SPDX-License-Identifier header naming its license. See LICENSING.md for details.
+
+The name "inkframe" is not licensed by any of the above; see LICENSING.md.

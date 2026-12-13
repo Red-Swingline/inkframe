@@ -1,0 +1,37 @@
+# inkframe (working name)
+
+An open-source, kit-buildable color inkjet printer.
+
+- **Frame:** 2020/2040 aluminium extrusion, plus off-the-shelf motion parts (V-wheels / MGN rails, GT2 belts, NEMA17).
+- **Print heads:** 4× HP45-class thermal inkjet cartridges (TIJ 2.5): genuine, compatible, remanufactured or refilled.
+- **No DRM, ever:** no cartridge checks, no ink lockouts, no locked boards. See [`docs/no-drm.md`](docs/no-drm.md).
+- **Paper:** roll feed + manual single-sheet slot (v1), rear top-loaded sheet tray module (v2).
+- **Electronics:** custom open boards built around the RP2350; firmware in Rust (Embassy).
+- **Host:** Linux SBC running a Rust print server (rasterizing, dithering, swath planning), eventually exposed as a
+  driverless IPP Everywhere printer.
+
+Status: **design / bring-up**. Nothing here has printed yet.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `docs/` | Architecture, decisions log, BOM, roadmap |
+| `crates/protocol` | `no_std` wire protocol shared by host and firmware |
+| `crates/raster` | Image → CMYK → halftone → nozzle swaths (host-side, fully unit-tested) |
+| `host/` | Linux CLI / print server |
+| `firmware/carriage` | RP2350 carriage board firmware (heads + encoder) — built separately |
+| `mechanical/` | Parametric CAD (build123d, Python) → STEP/STL |
+| `electronics/` | KiCad projects for the custom boards |
+
+## Building
+
+```sh
+# host + libraries
+cargo test
+
+# firmware (separate target)
+cd firmware/carriage && cargo build --release
+```
+
+See `docs/architecture.md` to get started, and `LICENSING.md` for licensing (Apache-2.0 software, CERN-OHL-S-2.0 hardware, CC-BY-SA-4.0 docs).

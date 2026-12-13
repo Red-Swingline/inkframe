@@ -1,0 +1,7 @@
+target/
+*.stl
+*.step
+!mechanical/vendor/**
+__pycache__/
+.venv/
+out/

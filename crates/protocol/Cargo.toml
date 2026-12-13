@@ -1,0 +1,13 @@
+[package]
+name = "inkframe-protocol"
+description = "Wire protocol between the inkframe host, main board and carriage board"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive"] }
+postcard = { version = "1", default-features = false }
+
+[features]
+std = ["postcard/use-std"]
