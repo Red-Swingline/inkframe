@@ -15,8 +15,8 @@ from layout import build, compute_layout
 OUT = Path(__file__).parent / "out" / "web"
 # Parts that move with each slider in the viewer.
 MOVERS = {
-    "carriage": ("carriage tray", "carriage back plate", "MGN12H block", "cartridge", "carriage board"),
-    "cutter": ("cutter shuttle", "cutter blade", "cutter MGN9H block"),
+    "carriage": ("carriage tray", "carriage back plate", "LM8UU carriage", "cartridge", "carriage contact PCB"),
+    "cutter": ("cutter shuttle", "cutter blade", "LM8UU cutter"),
 }
 
 
@@ -61,14 +61,15 @@ def main():
         "stats": [
             ["Frame", f"{D.frame_w:.0f} × {D.frame_d:.0f} × {D.frame_h:.0f} mm"],
             ["X travel", f"{D.x_travel:.0f} mm"],
-            ["MGN12 rail", f"{D.rail_len} mm"],
+            ["Rods (8 mm)", f"4 × {D.rod_len} mm (cut from {D.rod_stock} mm)"],
+            ["Frame", f"{P.SHEET_T} mm plywood, laser cut; side plates {P.SIDE_LAYERS} layers"],
             ["Carriage width", f"{D.carriage_w:.1f} mm"],
             ["Head pitch", f"{P.HEAD_PITCH} mm"],
             ["Nozzle → grit roller", f"{L.y_grit - L.y_nozzle:.0f} mm"],
             ["Paper width", f"{P.PAPER_WIDTH:.0f} mm"],
             ["Nozzle → cut line", f"{L.y_nozzle - (L.y_nozzle - P.PLATEN_LEN_Y / 2 - 20 - P.CUT_BEHIND_EXIT):.0f} mm (back-fed after each cut)"],
         ],
-        "cuts": [[prof, length, n] for (prof, length), n in sorted(cut_list(parts).items())],
+        "cuts": [[f"{kind} {name}".strip(), size, n] for (kind, name, size), n in sorted(cut_list(parts).items())],
         "parts": out,
     }
     OUT.mkdir(parents=True, exist_ok=True)

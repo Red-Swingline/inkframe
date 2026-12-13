@@ -5,8 +5,9 @@
 * **Tray**: holds 4 cartridges in open-backed pockets. Each cartridge's shoulders rest on front/back lips,
   with the nozzle snout through the floor aperture. The tray is the swappable part: a different head means a
   different tray, the same back plate.
-* **Back plate**: closes the pockets (cartridge contact flexes will mount on its front face) and bolts to
-  the MGN12H block. Up top it carries the two belt clamps and the encoder reader, both clear of the beam.
+* **Back plate**: closes the pockets (the carriage contact PCB mounts on its front face) and carries three
+  LM8UU bearing housings on its back: two on the upper rod, one on the lower rod (3-point, no binding). Up
+  top it carries the two belt clamps and the encoder reader.
 
 Local frame: x = 0 at head 0's nozzle center, y = 0 on the nozzle line (+Y toward the beam), z = 0 at
 the nozzle plate. `geometry()` gives the key local coordinates, so layout.py can place the gantry around them.
@@ -29,6 +30,11 @@ def box(x0, y0, z0, x1, y1, z1) -> Shape:
     return Pos(x0, y0, z0) * Box(x1 - x0, y1 - y0, z1 - z0, align=MIN)
 
 
+def x_hole(x0, x1, y, z, d) -> Shape:
+    """Cylinder along X from x0 to x1."""
+    return Pos((x0 + x1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(d / 2, abs(x1 - x0))
+
+
 def y_hole(x, y0, y1, z, d) -> Shape:
     """Cylinder along Y from y0 to y1."""
     return Pos(x, (y0 + y1) / 2, z) * Rot(90, 0, 0) * Cylinder(d / 2, abs(y1 - y0))
@@ -40,13 +46,13 @@ class Geometry:
     x1: float
     y_front: float     # tray front face
     y_split: float     # tray rear face == back plate front face
-    y_block: float     # back plate rear face == MGN12H block face
-    y_beam: float      # beam front face
+    y_block: float     # back plate rear face
+    y_rod: float       # both rods' center line (Y)
     z_floor: float     # tray underside
     z_tray_top: float
-    z_rail: float      # rail center line
-    z_beam0: float     # beam underside
-    z_beam_top: float
+    z_rod_lo: float    # lower rod center
+    z_rod_hi: float    # upper rod center
+    z_housing0: float  # underside of the lower bearing housing (must clear the pinch rollers)
     z_belt: float      # belt center line
     y_belt: float      # front belt run center
     z_strip: float     # encoder strip center line
@@ -61,17 +67,19 @@ def geometry() -> Geometry:
     hd = P.CART_D / 2 + P.CART_CLEAR
     y_front, y_split = -hd - P.CARRIAGE_FRONT_WALL, hd
     y_block = y_split + P.BACK_PLATE_T
-    y_beam = y_block + P.MGN12_TOTAL_H
+    rh = P.LM8UU_D / 2 + P.BEARING_WALL                 # housing half-size around a bearing
+    y_rod = y_block + rh
     z_floor = P.SHOULDER_Z - P.TRAY_FLOOR
     z_tray_top = P.CART_H - P.CART_TOP_PROUD
-    # Beam underside must clear the pinch rollers, which sit under the beam (see layout.py).
-    z_beam0 = (P.PAPER_T + P.PINCH_D + P.PINCH_ARM_CLEAR) - P.HEAD_GAP
-    z_rail = z_beam0 + P.BEAM_H / 2
-    z_beam_top = z_beam0 + P.BEAM_H
-    z_belt = z_beam_top + P.BELT_ABOVE_BEAM + P.GT2_W / 2
+    # The lower bearing housing passes over the pinch rollers, which sit under the lower rod (see layout.py).
+    z_housing0 = (P.PAPER_T + P.PINCH_D + P.PINCH_ARM_CLEAR) - P.HEAD_GAP
+    z_rod_lo = z_housing0 + rh
+    z_rod_hi = z_rod_lo + P.ROD_SPACING
+    z_belt = z_rod_hi + rh + P.BELT_ABOVE_ROD + P.GT2_W / 2
     z_strip = z_belt + P.GT2_W / 2 + 4 + P.ENCODER_STRIP_H / 2
-    return Geometry(x0, x1, y_front, y_split, y_block, y_beam, z_floor, z_tray_top, z_rail, z_beam0, z_beam_top,
-                    z_belt, y_beam - 3.0, z_strip, y_beam - 6.0, z_strip + P.ENCODER_STRIP_H / 2 + 4)
+    y_strip = y_block + 4.0                              # just behind the back plate, in the reader's U-slot
+    return Geometry(x0, x1, y_front, y_split, y_block, y_rod, z_floor, z_tray_top, z_rod_lo, z_rod_hi, z_housing0,
+                    z_belt, y_rod, z_strip, y_strip, z_strip + P.ENCODER_STRIP_H / 2 + 4)
 
 
 def tray(g: Geometry) -> Shape:
@@ -100,26 +108,28 @@ def insert_zs(g: Geometry):
 def back_plate(g: Geometry) -> Shape:
     plate = box(g.x0, g.y_split, g.z_floor, g.x1, g.y_block, g.z_top)
     xc = (g.x0 + g.x1) / 2
-    # MGN12H block: 4× M3 low-head, heads recessed into the front face (behind cartridges 1 and 2).
-    h = P.MGN12H_HOLES / 2
-    for dx in (-h, h):
-        for dz in (-h, h):
-            plate -= y_hole(xc + dx, g.y_split - 1, g.y_block + 1, g.z_rail + dz, M3_CLEAR)
-            plate -= y_hole(xc + dx, g.y_split - 1, g.y_split + M3_LOW_HEAD + 0.2, g.z_rail + dz, M3_HEAD_D)
+    # LM8UU housings: 2 on the upper rod (at the ends), 1 on the lower rod (center). Bore = bearing OD;
+    # bearings are pressed in and held with a zip tie through the slot.
+    rh = P.LM8UU_D / 2 + P.BEARING_WALL
+    L = P.LM8UU_L
+    for hx, hz in ((g.x0 + L / 2, g.z_rod_hi), (g.x1 - L / 2, g.z_rod_hi), (xc, g.z_rod_lo)):
+        housing = box(hx - L / 2, g.y_block, hz - rh, hx + L / 2, g.y_rod + rh, hz + rh)
+        housing -= x_hole(hx - L / 2 - 1, hx + L / 2 + 1, g.y_rod, hz, P.LM8UU_D)
+        plate += housing
     # Tray screws: M3 from behind into the tray's heat-set inserts.
     for x in insert_xs(g):
         for z in insert_zs(g):
             plate -= y_hole(x, g.y_split - 1, g.y_block + 1, z, M3_CLEAR)
 
-    # Belt clamps at both ends: blocks reaching back to just short of the beam face, with a slot for the belt.
-    for cx0 in (g.x0, g.x1 - 14):
-        clamp = box(cx0, g.y_block, g.z_beam_top, cx0 + 14, g.y_beam - 1, g.z_belt + P.GT2_W / 2 + 2)
+    # Belt clamps at both ends, above the upper bearing housings, with a slot for the belt's front run.
+    for cx0 in (g.x0 + P.LM8UU_L + 1, g.x1 - P.LM8UU_L - 15):
+        clamp = box(cx0, g.y_block, g.z_rod_hi + P.LM8UU_D / 2 + P.BEARING_WALL, cx0 + 14, g.y_belt + P.GT2_T / 2 + 2.5, g.z_belt + P.GT2_W / 2 + 2)
         clamp -= box(cx0 - 1, g.y_belt - P.GT2_T / 2 - 0.15, g.z_belt - P.GT2_W / 2 - 0.3,
                      cx0 + 15, g.y_belt + P.GT2_T / 2 + 0.15, g.z_belt + P.GT2_W / 2 + 0.3)
         plate += clamp
 
     # Encoder reader mount: U-block around the strip, centered on the carriage.
-    reader = box(xc - 10, g.y_block, g.z_strip - P.ENCODER_STRIP_H / 2 - 3, xc + 10, g.y_beam - 1, g.z_top)
+    reader = box(xc - 10, g.y_block, g.z_strip - P.ENCODER_STRIP_H / 2 - 3, xc + 10, g.y_strip + 6, g.z_top)
     reader -= box(xc - 11, g.y_strip - 1.0, g.z_strip - P.ENCODER_STRIP_H / 2 - 1, xc + 11, g.y_strip + 1.0, g.z_top + 1)
     plate += reader
     return plate

@@ -2,7 +2,7 @@
 
 An open-source, kit-buildable color inkjet printer.
 
-- **Frame:** 2020/2040 aluminium extrusion, plus off-the-shelf motion parts (V-wheels / MGN rails, GT2 belts, NEMA17).
+- **Frame:** laser-cut 3 mm plywood (fits a 400 × 415 mm diode-laser bed), 8 mm steel rods + LM8UU bearings, GT2 belts, NEMA17/14 steppers. Printed carriage and brackets.
 - **Print heads:** 4× HP45-class thermal inkjet cartridges (TIJ 2.5): genuine, compatible, remanufactured or refilled.
 - **No DRM, ever:** no cartridge checks, no ink lockouts, no locked boards. See [`docs/no-drm.md`](docs/no-drm.md).
 - **Paper:** roll feed + manual single-sheet slot (v1), rear top-loaded sheet tray module (v2).

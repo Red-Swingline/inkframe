@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>inkframe layout viewer</title>
-<meta name="claude:search" content="Interactive 3D viewer of an open-source inkjet printer layout built from aluminium extrusion. Rotate and zoom the model, toggle part groups, slide the print carriage and the paper cutter along their travel, cut a section through the machine, and click parts to see their size. Shows the frame dimensions and the extrusion cut list. A CAD model viewer.">
+<meta name="claude:search" content="Interactive 3D viewer of an open-source inkjet printer layout built from laser-cut plywood and steel rods. Rotate and zoom the model, toggle part groups, slide the print carriage and the paper cutter along their travel, cut a section through the machine, and click parts to see their size. Shows the frame dimensions and the parts list. A CAD model viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +87,7 @@ dt{color:var(--mute)}dd{margin:0;text-align:end;font-variant-numeric:tabular-num
       <dl id="stats"></dl>
     </section>
     <section>
-      <h2>Extrusion cut list</h2>
+      <h2>Parts list</h2>
       <dl id="cuts"></dl>
     </section>
   </aside>
@@ -98,7 +98,7 @@ dt{color:var(--mute)}dd{margin:0;text-align:end;font-variant-numeric:tabular-num
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const GROUP_NAMES = {frame:'Frame (2020)', plates:'Side plates', gantry:'Gantry + rail', carriage:'Carriage + heads', paper:'Paper path', motors:'Motors', service:'Service station', electronics:'Boards', cutter:'Auto cutter'};
+const GROUP_NAMES = {frame:'Plywood frame', plates:'Side plates (laminated)', gantry:'Rods + belt', carriage:'Carriage + heads', paper:'Paper path', motors:'Motors', service:'Service station', electronics:'Boards', cutter:'Auto cutter'};
 const view = $('#view'), status = $('#status');
 
 async function load() {

@@ -11,15 +11,26 @@ Values marked MEASURE are placeholders until someone puts calipers on the real p
 from dataclasses import dataclass
 from math import ceil
 
-# --- Stock parts -----------------------------------------------------------------------------
-EXTRUSION = 20.0                 # 2020 frame
-BEAM_H, BEAM_D = 40.0, 20.0      # 2040 gantry beam, 40 tall × 20 deep
+# --- Frame: laser-cut plywood (Falcon 10W: 400 × 415 mm bed, one pass through ~3 mm ply) --------
+SHEET_T = 2.7                    # MEASURE: actual plywood thickness (nominal 3 mm Baltic birch)
+SLOT_W = round(SHEET_T - 0.05, 2)          # MEASURE with the test coupon: drawn slot width for a snug tab
+SIDE_LAYERS = 3                  # side plates are 3 sheets glued (dowel-aligned): stiff, flat datum
+SIDE_PLATE_T = SHEET_T * SIDE_LAYERS
+SHEET_MAX = (300.0, 395.0)       # largest part: fits a 12×20" sheet (305×508) inside the 400×415 bed
+FRAME_D = 340.0                  # side plate depth (Y)
+FRAME_H = 235.0                  # side plate height (Z): rods, belt and encoder strip all anchor in the plates
+FRONT_WALL_H = 100.0             # front wall stays below the cutter / paper exit
+TAB_LEN = 30.0                   # through-tabs into the side plates
+DOWEL_D = 3.0                    # alignment pins for laminations (3 mm dowel or M3 screw)
+
+# --- Motion: 8 mm steel rods + LM8UU, like consumer inkjets (no linear rails) -------------------
+ROD_D = 8.0
+ROD_HOLE = 7.8                   # MEASURE with the test coupon: laser hole for a snug rod fit
+ROD_STOCK_LENGTHS = [400, 450, 500]
+LM8UU_D, LM8UU_L = 15.0, 24.0
+ROD_SPACING = 40.0               # carriage: upper rod above lower rod (resists the cartridges' tipping moment)
 NEMA17 = 42.3                    # motor body square
 NEMA17_LEN = 40.0
-MGN12_RAIL_W, MGN12_RAIL_H = 12.0, 8.0
-MGN12H_BLOCK_L, MGN12H_BLOCK_W, MGN12_TOTAL_H = 45.4, 27.0, 13.0
-RAIL_STOCK_LENGTHS = [250, 300, 350, 400, 450, 500, 550, 600]
-SIDE_PLATE_T = 5.0               # laser-cut aluminium; the paper-path datum
 
 # --- Media -----------------------------------------------------------------------------------
 PAPER_WIDTH = 216.0              # Letter / 8.5" roll; A4 (210) fits
@@ -48,10 +59,10 @@ CARRIAGE_FRONT_WALL = 3.0
 TRAY_LIP = 2.0                   # front/back lips the cartridge shoulders sit on
 TRAY_FLOOR = 3.0
 BACK_PLATE_T = 7.0
-MGN12H_HOLES = 20.0              # M3 square pattern on the block
+BEARING_WALL = 2.5               # printed housing wall around an LM8UU
 GT2_W, GT2_T = 6.0, 1.4
 GT2_PULLEY_PD = 12.73            # 20T
-BELT_ABOVE_BEAM = 2.0            # belt bottom edge above the beam top
+BELT_ABOVE_ROD = 3.0             # belt bottom edge above the upper bearing housing
 ENCODER_STRIP_H = 6.0
 
 # --- Auto cutter: rotary disc shearing against a fixed steel edge, on its own small axis ---------
@@ -62,7 +73,7 @@ CUTTER_OVERLAP = 1.0             # blade edge dips this far below the fixed edge
 FIXED_BLADE_T, FIXED_BLADE_H = 3.0, 15.0   # ground steel strip
 CUTTER_SHUTTLE_W = 30.0
 CUTTER_OVERRUN = 5.0             # past the paper edge, so the cut always finishes
-MGN9_RAIL_W, MGN9_RAIL_H, MGN9_TOTAL_H, MGN9H_BLOCK_L = 9.0, 6.5, 10.0, 39.9
+CUTTER_ROD_SPACING = 20.0        # cutter shuttle: two 8 mm rods, stacked
 NEMA14 = 35.2
 NEMA14_LEN = 34.0
 
@@ -75,7 +86,7 @@ CARRIAGE_CLEARANCE = 15.0        # carriage envelope → side plate
 PAPER_Z = 130.0                  # height of the paper plane
 GRIT_D = 20.0                    # MEASURE: vinyl-cutter grit shaft diameter
 PINCH_D = 12.0
-PINCH_ARM_CLEAR = 4.0            # pinch arm material between roller and beam underside
+PINCH_ARM_CLEAR = 4.0            # pinch arm material between roller and the carriage's lower bearing
 PLATEN_LEN_Y = 60.0
 
 
@@ -84,7 +95,8 @@ class Derived:
     head_spread: float           # nozzle column of head 0 → head N-1
     carriage_w: float
     x_travel: float
-    rail_len: float
+    rod_len: float               # cut length: flush with both plates' outer faces
+    rod_stock: float             # length to buy
     plate_span: float            # inner face to inner face of the side plates
     frame_w: float
     frame_d: float
@@ -97,14 +109,13 @@ def derive() -> Derived:
     carriage_w = head_spread + CART_W + 2 * CART_CLEAR + 2 * CARRIAGE_END_WALL
     # Head 0 must cover the full page width (plus run-up) and also reach the parking caps.
     x_travel = PAPER_WIDTH + 2 * ACCEL_MARGIN + PARK_GAP
-    need = x_travel + MGN12H_BLOCK_L
-    rail_len = next(l for l in RAIL_STOCK_LENGTHS if l >= need)
     plate_span = x_travel + carriage_w + 2 * CARRIAGE_CLEARANCE
-    # Motors sit outside the side plates but inside the frame.
-    frame_w = plate_span + 2 * (SIDE_PLATE_T + NEMA17_LEN + 10) + 2 * EXTRUSION
-    frame_d = 340.0
-    frame_h = 230.0
-    return Derived(head_spread, carriage_w, x_travel, rail_len, plate_span, ceil(frame_w), frame_d, frame_h)
+    # Rods pass through both side plates and end flush with their outer faces; cut from stock.
+    rod_len = round(plate_span + 2 * SIDE_PLATE_T, 1)
+    rod_stock = next(l for l in ROD_STOCK_LENGTHS if l >= rod_len)
+    # Motors hang on the outside of the side plates.
+    frame_w = plate_span + 2 * (SIDE_PLATE_T + NEMA17_LEN + 5)
+    return Derived(head_spread, carriage_w, x_travel, rod_len, rod_stock, plate_span, ceil(frame_w), FRAME_D, FRAME_H)
 
 
 D = derive()

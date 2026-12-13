@@ -2,11 +2,13 @@
 
 One machine, one control board, one cheap Linux SBC. Build it, power it up and learn from it. No separate test rigs.
 
-## 1. Frame (order now)
-- [ ] Order extrusion cut to length, ends tapped: see [`order-v0.md`](order-v0.md)
-- [ ] Side plates: add mounting holes, bearing and rail seats, then export DXF → laser-cut 5 mm aluminium (SendCutSend / similar)
-- [ ] Printed parts: carriage tray and back plate, cartridge pockets, roll holders, paper guides, platen, cutter shuttle, service station → STL → print service
-- [ ] Assemble frame, gantry, X axis, paper path, cutter
+## 1. Frame (plywood, cut on your laser)
+- [ ] Order plywood, rods, LM8UU, PETG: see [`order-v0.md`](order-v0.md)
+- [ ] Measure the plywood thickness → `SHEET_T`; cut `out/cut/coupon.svg`, pick the snug slot and rod hole →
+      `SLOT_W`, `ROD_HOLE`; regenerate (`mechanical/cutfiles.py`)
+- [ ] Cut the 10 frame sheets; laminate the side plates (dowel-aligned), glue base/walls (finger joints + doublers)
+- [ ] Detail and print: motor mounts, grit-roller bearing carriers, roll cradles, pinch arms, platen, cutter shuttle
+- [ ] Print the carriage (tray + back plate), fit LM8UU, slide it on the rods
 
 ## 2. Control board (one board, in the base)
 Spec: [`electronics/README.md`](../electronics/README.md).
